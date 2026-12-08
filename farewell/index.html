@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>김윤식 송별회 초대장</title>
+  <title>김윤식 송별회 초대장 · 2026.12.18</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="김윤식 송별회 초대장 · 2026.12.18 (금)">
+  <meta property="og:description" content="KG엔지니어링 입사 동기 일동 드림 · 2년 9개월의 동행을 마치고, 윤식이 형 새로운 곳으로 이직합니다.">
+  <meta property="og:image" content="https://woals1228.github.io/hanneung-cbt/farewell/cover.jpg">
+  <meta property="og:url" content="https://woals1228.github.io/hanneung-cbt/farewell/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --outer-bg: #F2EFE9;
@@ -12,7 +20,7 @@
       --text-main: #2C2A29;
       --text-sub: #6E6A66;
       --gold: #B89B72;
-      --gold-light: #D6C4A8;
+      --gold-dark: #9E825A;
       --line: #E5DEC9;
       --font-serif: 'Noto Serif KR', 'Gowun Batang', 'Hahmlet', Georgia, serif;
       --font-en: 'Cormorant Garamond', 'Bodoni Moda', Georgia, serif;
@@ -56,7 +64,6 @@
       background-color: var(--bg-beige);
     }
 
-    /* Scroll Fade-in Animation */
     .reveal {
       opacity: 0;
       transform: translateY(24px);
@@ -69,7 +76,6 @@
       transform: translateY(0);
     }
 
-    /* Section 1: Cover */
     .cover {
       padding: 64px 26px 72px;
     }
@@ -154,7 +160,6 @@
       word-break: keep-all;
     }
 
-    /* Section 2: Invitation */
     .ornament {
       display: flex;
       align-items: center;
@@ -239,7 +244,6 @@
       font-weight: 500;
     }
 
-    /* Section 3: The Date & Mini Calendar */
     .date-headline {
       font-family: var(--font-serif);
       font-size: 15.5px;
@@ -339,7 +343,6 @@
       box-shadow: 0 4px 18px rgba(44, 42, 41, 0.03);
     }
 
-    /* Section 4: Location & RSVP */
     .location-card {
       background-color: rgba(255, 255, 255, 0.72);
       border: 1px solid var(--line);
@@ -389,8 +392,10 @@
       padding: 16px 26px;
       background-color: var(--gold);
       color: #FFFFFF;
-      text-decoration: none;
+      border: none;
+      cursor: pointer;
       border-radius: 999px;
+      font-family: var(--font-sans);
       font-size: 14.5px;
       font-weight: 500;
       letter-spacing: 0.04em;
@@ -400,7 +405,7 @@
 
     .rsvp-btn:active {
       transform: scale(0.98);
-      background-color: #A68A62;
+      background-color: var(--gold-dark);
     }
 
     .footer-sign {
@@ -411,6 +416,202 @@
       letter-spacing: 0.16em;
       color: var(--text-sub);
       opacity: 0.8;
+    }
+
+    /* RSVP Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 42, 41, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-ivory);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 24px 56px rgba(44, 42, 41, 0.22);
+      text-align: left;
+      position: relative;
+      animation: modalUp 0.28s ease-out;
+    }
+
+    @keyframes modalUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-en {
+      font-family: var(--font-en);
+      font-style: italic;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .field-input, .field-textarea {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field-input:focus, .field-textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .field-textarea {
+      resize: vertical;
+      min-height: 74px;
+      line-height: 1.6;
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .choice-btn {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--text-sub);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .choice-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--gold);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background-color 0.2s;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .form-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .form-msg.err {
+      color: #B05A5A;
+    }
+
+    .done-box {
+      text-align: center;
+      padding: 16px 6px 8px;
+    }
+
+    .done-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: rgba(184, 155, 114, 0.14);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .done-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .done-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      word-break: keep-all;
     }
   </style>
 </head>
@@ -577,39 +778,166 @@
         </div>
       </div>
 
-      <!-- TODO: 아래 href 주소를 실제 구글 폼(Google Forms) 설문 링크로 교체해 주세요 -->
-      <a
-        class="rsvp-btn"
-        href="https://docs.google.com/forms/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <button type="button" class="rsvp-btn" id="openRsvpBtn">
         12월 18일 송별회 참석 회신하기
-      </a>
+      </button>
 
       <p class="footer-sign">With warmest wishes from KG Peers</p>
     </section>
 
   </main>
 
+  <!-- RSVP Modal -->
+  <div class="modal-backdrop" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeRsvpBtn" aria-label="닫기">&times;</button>
+
+      <div id="rsvpFormView">
+        <p class="modal-en">RSVP</p>
+        <h3 class="modal-title" id="modalTitle">12월 18일 송별회 참석 회신</h3>
+
+        <form id="rsvpForm">
+          <div class="field-group">
+            <label class="field-label" for="guestName">성함 *</label>
+            <input class="field-input" id="guestName" name="이름" type="text" placeholder="예: 홍길동" required>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">참석 여부 *</span>
+            <div class="choice-row" id="statusChoices">
+              <button type="button" class="choice-btn" data-val="참석">참석</button>
+              <button type="button" class="choice-btn" data-val="불참">불참</button>
+              <button type="button" class="choice-btn" data-val="미정">미정</button>
+            </div>
+            <input type="hidden" id="guestStatus" name="참석여부" value="">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="guestMemo">메모 (선택)</label>
+            <textarea class="field-textarea" id="guestMemo" name="메모" placeholder="늦게 합류 여부나 윤식이 형에게 한마디를 남겨 주세요."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitRsvpBtn">회신 보내기</button>
+          <p class="form-msg err" id="rsvpErr"></p>
+        </form>
+      </div>
+
+      <div id="rsvpDoneView" class="done-box" style="display: none;">
+        <div class="done-icon">✓</div>
+        <h3 class="done-title">참석 회신이 전달되었어요</h3>
+        <p class="done-desc" id="doneSummary"></p>
+        <button type="button" class="submit-btn" id="doneCloseBtn">초대장으로 돌아가기</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       var targets = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window)) {
         targets.forEach(function (el) { el.classList.add('is-visible'); });
-        return;
-      }
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+        targets.forEach(function (el) {
+          if (!el.classList.contains('is-visible')) {
+            observer.observe(el);
           }
         });
-      }, { threshold: 0.14 });
-      targets.forEach(function (el) {
-        if (!el.classList.contains('is-visible')) {
-          observer.observe(el);
+      }
+
+      var modal = document.getElementById('rsvpModal');
+      var openBtn = document.getElementById('openRsvpBtn');
+      var closeBtn = document.getElementById('closeRsvpBtn');
+      var doneCloseBtn = document.getElementById('doneCloseBtn');
+      var formView = document.getElementById('rsvpFormView');
+      var doneView = document.getElementById('rsvpDoneView');
+      var form = document.getElementById('rsvpForm');
+      var statusInput = document.getElementById('guestStatus');
+      var errEl = document.getElementById('rsvpErr');
+      var submitBtn = document.getElementById('submitRsvpBtn');
+      var doneSummary = document.getElementById('doneSummary');
+      var choiceBtns = document.querySelectorAll('#statusChoices .choice-btn');
+
+      function openModal() {
+        modal.classList.add('open');
+        errEl.textContent = '';
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+      }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      doneCloseBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      choiceBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          choiceBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          statusInput.value = btn.getAttribute('data-val');
+          errEl.textContent = '';
+        });
+      });
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var name = document.getElementById('guestName').value.trim();
+        var status = statusInput.value.trim();
+        var memo = document.getElementById('guestMemo').value.trim();
+
+        if (!name) {
+          errEl.textContent = '성함을 입력해 주세요.';
+          return;
+        }
+        if (!status) {
+          errEl.textContent = '참석 여부를 선택해 주세요.';
+          return;
+        }
+
+        errEl.textContent = '';
+        submitBtn.disabled = true;
+        submitBtn.textContent = '전송 중...';
+
+        try {
+          var res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              access_key: '2e6f9c12-5184-4b41-b640-97f0dba539e2',
+              subject: '[김윤식 송별회 RSVP] ' + name + ' (' + status + ')',
+              from_name: '김윤식 송별회 초대장',
+              이름: name,
+              참석여부: status,
+              메모: memo || '(없음)'
+            })
+          });
+          var data = await res.json();
+          if (res.ok && data.success) {
+            formView.style.display = 'none';
+            doneView.style.display = 'block';
+            doneSummary.innerHTML = '<strong>' + name.replace(/</g, '&lt;') + '</strong>님의 답변(<strong>' + status + '</strong>)이<br>정상적으로 접수되었습니다.';
+          } else {
+            errEl.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+          }
+        } catch (err) {
+          errEl.textContent = '네트워크 오류가 발생했습니다. 다시 시도해 주세요.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '회신 보내기';
         }
       });
     })();
