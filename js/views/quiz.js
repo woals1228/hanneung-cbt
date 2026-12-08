@@ -27,7 +27,7 @@ function buildSet(mode, params, today) {
       const tried = new Set(store.getState().attempts.map(a => a.q));
       const pool = shuffle(data.hotPool(today));
       pool.sort((a, b) => tried.has(a.id) - tried.has(b.id));
-      return { title: '81회 빈출 예상 문제', ids: ids(pool.slice(0, SET_LIMIT)) };
+      return { title: '82회 빈출 예상 문제', ids: ids(pool.slice(0, SET_LIMIT)) };
     }
     case 'topic': {
       // 안 푼 문제부터 10개(사료형과 기출을 섞어요)

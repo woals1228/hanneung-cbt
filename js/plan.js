@@ -112,7 +112,7 @@ export function dayLinks(day) {
       ];
     }
     case 'review':
-      return [{ title: '81회 빈출 예측 훑어보기', sub: '많이 나온 주제와 최근 늘어난 주제', href: '#/hot' }];
+      return [{ title: '82회 빈출 예측 훑어보기', sub: '많이 나온 주제와 최근 늘어난 주제', href: '#/hot' }];
     case 'eve':
       return [{ title: '전야제 문제 풀기', sub: '빈출 주제로 새로 만든 문제', href: '#/quiz?mode=eve' }];
     default:

@@ -186,7 +186,7 @@ function todayHTML(today) {
   const day = planDay(days, today);
   const items = day
     ? [...dayLinks(day).map(l => ({ ...l, attrs: `href="${l.href}"` })), dailyItem, ...(due ? [reviewItem] : [])]
-    : [dailyItem, reviewItem, { done: hotDone, title: '빈출 예상 10문제', sub: '81회에 나올 만한 주제부터', attrs: 'href="#/quiz?mode=hot"' }];
+    : [dailyItem, reviewItem, { done: hotDone, title: '빈출 예상 10문제', sub: '82회에 나올 만한 주제부터', attrs: 'href="#/quiz?mode=hot"' }];
   const s = store.streak(today);
   const row = it => {
     const tag = it.attrs.startsWith('href') ? 'a' : 'button';

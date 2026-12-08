@@ -1,4 +1,4 @@
-// 81회 빈출 예측: 57~80회 심화 24번을 분석한 주제별 출제 횟수(data/frequency.json)
+// 82회 빈출 예측: 57~80회 심화 24번을 분석한 주제별 출제 횟수(data/frequency.json)
 import * as data from '../data.js';
 import { todayStr, addDays, formatShort } from '../dates.js';
 import { esc } from '../ui.js';
@@ -55,7 +55,7 @@ export function render(el) {
     ${toolsHTML()}
     <h2 class="section-title">시대별로 풀기</h2>
     <div class="chips">${data.ERAS.map(era => `<a class="chip" href="#/quiz?mode=era&era=${encodeURIComponent(era)}">${esc(era)}</a>`).join('')}</div>
-    <h2 class="section-title">81회 빈출 예측</h2>
+    <h2 class="section-title">82회 빈출 예측</h2>
     <section class="card">
       <p>57~80회 심화 문제지 24개를 분석해서, 주제마다 몇 번 나왔는지 셌어요.</p>
       <a class="btn btn-primary btn-block mt" href="#/quiz?mode=hot">🎯 빈출 예상 10문제 풀기</a>
