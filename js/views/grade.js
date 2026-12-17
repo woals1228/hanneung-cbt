@@ -1,9 +1,15 @@
-// 81회 가채점: 내 답 50개를 넣어 두면 공식 정답(data/answers-81.json)이 나오는 즉시 점수와 예상 급수를 보여 줘요.
-import { todayStr, daysBetween, dday, formatShort } from '../dates.js';
+// 회차 가채점: 내 답 50개를 넣어 두면 정답(data/answers-{회}.json)이 올라오는 즉시 점수와 예상 급수를 보여 줘요.
+// provisional: true면 수험생 가답안(비공식), 국편 발표 뒤 false로 바꿔요.
+import { todayStr, addDays, daysBetween, dday, formatShort } from '../dates.js';
 import { esc, CIRCLED, toast, confirmModal } from '../ui.js';
 import { shareHongpae } from '../gwageo.js';
 
-export const GRADE = { round: 81, from: '2026-11-28', until: '2026-12-12' };
+const ROUNDS = [
+  { round: 81, from: '2026-11-28', until: '2026-12-12' },
+  { round: 82, from: '2027-02-13', until: '2027-02-27' },
+];
+// 다음 회차 원서 접수 무렵(시험 32일 전)부터 그 회차로 넘어가요.
+export const GRADE = ROUNDS.findLast(r => todayStr() >= addDays(r.from, -32)) ?? ROUNDS[0];
 const COUNT = 50;
 const KEY = `hcbt.grade${GRADE.round}`;
 const GRADES = [[80, '심화 1급'], [70, '심화 2급'], [60, '심화 3급']];
@@ -27,7 +33,7 @@ export function render(el) {
       const days = daysBetween(today, GRADE.from);
       return `<section class="card grade-wait">
         <p><b>${days > 0 ? `시험까지 ${dday(days)}` : '정답 발표를 기다리고 있어요'}</b></p>
-        <p class="muted small">국사편찬위원회가 정답을 발표하면 바로 넣어요. 그 전에 기억나는 내 답을 넣어 두면, 다시 열었을 때 점수가 바로 보여요.</p>
+        <p class="muted small">시험이 끝나면 가답안을 바로 올리고, 국사편찬위원회 정답이 나오면 공식 정답으로 바꿔요. 그 전에 기억나는 내 답을 넣어 두면, 다시 열었을 때 점수가 바로 보여요.</p>
       </section>`;
     }
     const scored = Array.from({ length: COUNT }, (_, i) => i + 1).filter(n => picks[n]);
@@ -42,6 +48,7 @@ export function render(el) {
       <p class="muted small">${ok.length}문항 정답${filled < COUNT ? ` · 안 넣은 ${COUNT - filled}문항은 0점으로 셌어요` : ''}</p>
       ${wrong.length ? `<p class="small mt">틀린 문항: ${wrong.map(n => `${n}번(정답 ${CIRCLED[key.answers[n - 1] - 1]})`).join(', ')}</p>` : ''}
       <button type="button" class="btn btn-primary btn-block mt" data-act="share" data-score="${score}" data-ok="${ok.length}">🖼 결과 이미지 저장·공유</button>
+      ${key.provisional ? '<p class="small mt"><b>⚠️ 수험생 가답안(비공식)</b>이에요. 국사편찬위원회 정답이 나오면 바로 바꿔요.</p>' : ''}
       ${key.source ? `<p class="muted small mt">정답 출처: <a href="${esc(key.source)}" target="_blank" rel="noopener">국사편찬위원회</a> · 가채점은 참고용이에요.</p>` : ''}
     </section>`;
   }
