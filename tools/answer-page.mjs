@@ -47,8 +47,26 @@ const status = official
     : `<p><b>시험이 끝나면 이 페이지에 바로 정답(가답안)을 올려요.</b> 국사편찬위원회 정답이 나오면 공식 정답으로 바꿔요.</p>
       <p class="muted small">원서 접수 ${esc(exam.apply || '공고 확인')} · 시험 ${dateKo} 10:00 · ${esc(exam.level)}</p>`;
 
-const others = exams.filter(e => e.round !== round && (fs.existsSync(`${e.round}.html`) || e.round === round + 1))
+const others = exams.filter(e => e.round !== round && fs.existsSync(`${e.round}.html`))
   .map(e => `<a href="${e.round}.html">${e.round}회 정답</a>`).join(' · ');
+
+// FAQ 구조화 데이터(FAQPage) — 화면에 보이는 내용과 같은 사실만 넣어요.
+const faqs = [];
+if (official) {
+  faqs.push([`한능검 ${round}회 정답은 공식 정답인가요?`, `네. 국사편찬위원회 정답표 기준의 공식 정답이에요. 정답 번호와 배점 50문항을 이 페이지에서 확인할 수 있어요.`]);
+} else if (has) {
+  faqs.push([`한능검 ${round}회 가답안은 공식 정답인가요?`, `수험생 가답안(비공식)이에요. 틀린 번호가 있을 수 있고, 국사편찬위원회 정답이 나오면 바로 공식 정답으로 바꿔요.`]);
+} else {
+  faqs.push([`한능검 ${round}회 정답은 언제 올라오나요?`, `시험이 끝나면 이 페이지에 바로 정답(가답안)을 올리고, 국사편찬위원회 정답이 나오면 공식 정답으로 바꿔요.`]);
+}
+faqs.push([`한능검 ${round}회 시험은 언제인가요?`, `제${round}회 한국사능력검정시험은 ${dateKo}에 치르는 ${exam.level} 시험이에요.${!official && !has && exam.apply ? ` 원서 접수는 ${exam.apply}예요.` : ''}`]);
+faqs.push(['가채점은 어떻게 하나요?', '기억나는 내 답을 번호마다 누르거나 숫자 50개를 한 줄로 붙여 넣으면 점수, 맞은 문항 수, 예상 급수(1급 80점 · 2급 70점 · 3급 60점), 틀린 문항이 바로 나와요.']);
+faqs.push(['한국사 CBT에서 기출을 풀 수 있나요?', '심화 기출 57~80회 실전 CBT, 보기마다 틀린 이유 해설, 오답 1·3·7일 자동 복습을 무료로 쓸 수 있어요.']);
+const faqLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+}).replace(/</g, '\\u003c');
 
 const html = `<!doctype html>
 <html lang="ko">
@@ -73,6 +91,7 @@ const html = `<!doctype html>
   .ans-table{width:100%;border-collapse:collapse;text-align:center;font-size:15px}
   .ans-table th,.ans-table td{border:1px solid #ddd;padding:6px 2px}
   .ans-table th{background:rgba(127,127,127,.12)}</style>
+  <script type="application/ld+json">${faqLd}</script>
 </head>
 <body>
   <main class="app">
@@ -101,10 +120,11 @@ const html = `<!doctype html>
 `;
 fs.writeFileSync(`${round}.html`, html);
 
-const pages = ['', ...exams.filter(e => fs.existsSync(`${e.round}.html`)).map(e => `${e.round}.html`)];
+const pages = ['', ...exams.filter(e => fs.existsSync(`${e.round}.html`)).map(e => `${e.round}.html`), ...(fs.existsSync('privacy.html') ? ['privacy.html'] : [])];
+const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map(p => `  <url><loc>${BASE}${p}</loc></url>`).join('\n')}
+${pages.map(p => `  <url><loc>${BASE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 console.log(`${round}.html (${official ? '공식' : has ? '가답안' : '대기'}) · sitemap ${pages.length}쪽`);
