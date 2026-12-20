@@ -8,6 +8,7 @@ import { formatShort, toDateStr, todayStr } from '../dates.js';
 import { esc, questionHTML, explanationHTML, shuffle, confirmModal, closeModal, barRowHTML, toast, CIRCLED } from '../ui.js';
 import { track, logAnswers } from '../track.js';
 import { hongpaeHTML, shareHongpae, shareChallenge, challengeUrl, tierOf } from '../gwageo.js';
+import { booksHTML } from './books.js';
 
 const GRADES = [[80, '1급'], [70, '2급'], [60, '3급']];
 const gradeOf = score => GRADES.find(([min]) => score >= min)?.[1] ?? '불합격';
@@ -456,7 +457,8 @@ function renderResult(el, id) {
           : r.kind === 'test' ? '<a class="btn btn-ghost btn-block" href="#/quiz?mode=test">새 문제로 다시 응시하기</a>'
           : '<a class="btn btn-ghost btn-block" href="#/quiz?mode=more">문제 더 풀기</a>'}
         <a class="btn btn-ghost btn-block" href="#/">홈으로</a>
-      </div>`;
+      </div>
+      ${isExam || ['test', 'past'].includes(r.kind) ? `<div class="mt">${booksHTML()}</div>` : ''}`;
   }
 
   el.addEventListener('click', async e => {
