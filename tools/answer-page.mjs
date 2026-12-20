@@ -59,6 +59,8 @@ const html = `<!doctype html>
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
   <link rel="canonical" href="${BASE}${round}.html">
+  <meta name="google-adsense-account" content="ca-pub-5011372853764787">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5011372853764787" crossorigin="anonymous"></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="한능검 ${round}회 ${esc(state)}">
   <meta property="og:description" content="${esc(desc)}">
