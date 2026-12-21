@@ -38,7 +38,7 @@ export function booksHTML() {
 // 전자책 카드: 홈과 가채점 화면에서 ebook.html(소개·판매 페이지)로 보내요.
 // data/monetization.json의 ebook 제목·쪽수는 있으면 쓰고, 없으면 기본 문구를 보여 줘요.
 export const EBOOK_PAGE = 'ebook.html';
-const EBOOK_DEFAULT = { title: '한능검 82회 실전 선택지 노트', meta: 'PDF 71쪽' };
+const EBOOK_DEFAULT = { title: '한능검 82회 실전 선택지 노트', meta: 'PDF 78쪽' };
 
 export function ebookHTML(m) {
   const e = { ...EBOOK_DEFAULT, ...(m?.ebook ?? {}) };
