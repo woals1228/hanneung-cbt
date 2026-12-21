@@ -8,7 +8,7 @@ import { track, logAnswers } from '../track.js';
 import { CUTS, getGoal, setGoal } from '../report.js';
 import { getPlan, buildPlan, planDay, dayLinks } from '../plan.js';
 import { GRADE } from './grade.js';
-import { booksHTML } from './books.js';
+import { booksHTML, ebookHTML } from './books.js';
 
 const INSTALL_DISMISSED = 'hcbt.installDismissed';
 export function render(el) {
@@ -23,6 +23,7 @@ export function render(el) {
       <section class="card" id="daily">${dailyHTML(today)}</section>
       <div id="install-slot">${installHTML()}</div>
       <a class="btn btn-ghost btn-block" href="#/hot">📚 개념·암기 카드, 빈출, 시대별 풀기는 '공부' 탭에</a>
+      <div class="mt">${ebookHTML()}</div>
       <div class="mt">${booksHTML()}</div>`;
   }
 

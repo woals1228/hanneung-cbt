@@ -131,6 +131,6 @@ export function render(el) {
     .catch(() => {});
   fetch('data/monetization.json', { cache: 'no-cache' })
     .then(res => (res.ok ? res.json() : null))
-    .then(json => { promo = json; if (promo?.ebook?.url) draw(); })
+    .then(json => { promo = json; if (promo?.ebook) draw(); })
     .catch(() => {});
 }

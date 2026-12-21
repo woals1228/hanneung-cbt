@@ -35,14 +35,17 @@ export function booksHTML() {
   </section>`;
 }
 
-// 유료 전자책 배너: data/monetization.json의 ebook.url이 채워지면 가채점 화면에 나와요(비어 있으면 숨김).
+// 전자책 카드: 홈과 가채점 화면에서 ebook.html(소개·판매 페이지)로 보내요.
+// data/monetization.json의 ebook 제목·쪽수는 있으면 쓰고, 없으면 기본 문구를 보여 줘요.
+export const EBOOK_PAGE = 'ebook.html';
+const EBOOK_DEFAULT = { title: '한능검 82회 실전 선택지 노트', meta: 'PDF 71쪽' };
+
 export function ebookHTML(m) {
-  const e = m?.ebook;
-  if (!e?.url) return '';
+  const e = { ...EBOOK_DEFAULT, ...(m?.ebook ?? {}) };
   return `<section class="card books" aria-label="전자책">
-    <a class="book-item" href="${esc(e.url)}" target="_blank" rel="noopener sponsored">
+    <a class="book-item" href="${EBOOK_PAGE}">
       <span class="book-tag">전자책</span>
-      <span class="grow"><b>${esc(e.title)}</b><small>${esc(e.meta ?? '')}</small></span>
+      <span class="grow"><b>${esc(e.title)}</b><small>${esc(e.meta ?? '')} · 24회 기출 1,200문항 선택지 분석 · 무료 맛보기 10쪽</small></span>
       <span class="book-go" aria-hidden="true">보기 ›</span>
     </a>
   </section>`;
