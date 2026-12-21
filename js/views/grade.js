@@ -3,6 +3,7 @@
 import { todayStr, addDays, daysBetween, dday, formatShort } from '../dates.js';
 import { esc, CIRCLED, toast, confirmModal } from '../ui.js';
 import { shareHongpae } from '../gwageo.js';
+import { ebookHTML } from './books.js';
 
 const ROUNDS = [
   { round: 81, from: '2026-11-28', until: '2026-12-12' },
@@ -26,6 +27,7 @@ export function render(el) {
   const today = todayStr();
   let picks = loadPicks();
   let key = null;
+  let promo = null;
 
   function resultHTML() {
     const filled = Object.keys(picks).length;
@@ -78,6 +80,7 @@ export function render(el) {
       <header class="page-head"><div><a class="back" href="#/">← 홈</a><h1>제${GRADE.round}회 가채점</h1></div>
         <span class="muted small">${formatShort(GRADE.from)} 시험</span></header>
       ${resultHTML()}
+      ${ebookHTML(promo)}
       ${sheetHTML()}`;
   }
 
@@ -125,5 +128,9 @@ export function render(el) {
       key = json?.released && json.answers?.length === COUNT ? json : null;
       draw();
     })
+    .catch(() => {});
+  fetch('data/monetization.json', { cache: 'no-cache' })
+    .then(res => (res.ok ? res.json() : null))
+    .then(json => { promo = json; if (promo?.ebook?.url) draw(); })
     .catch(() => {});
 }

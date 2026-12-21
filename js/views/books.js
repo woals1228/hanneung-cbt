@@ -34,3 +34,16 @@ export function booksHTML() {
     <p class="book-note muted">${esc(DISCLOSURE)}</p>
   </section>`;
 }
+
+// 유료 전자책 배너: data/monetization.json의 ebook.url이 채워지면 가채점 화면에 나와요(비어 있으면 숨김).
+export function ebookHTML(m) {
+  const e = m?.ebook;
+  if (!e?.url) return '';
+  return `<section class="card books" aria-label="전자책">
+    <a class="book-item" href="${esc(e.url)}" target="_blank" rel="noopener sponsored">
+      <span class="book-tag">전자책</span>
+      <span class="grow"><b>${esc(e.title)}</b><small>${esc(e.meta ?? '')}</small></span>
+      <span class="book-go" aria-hidden="true">보기 ›</span>
+    </a>
+  </section>`;
+}
