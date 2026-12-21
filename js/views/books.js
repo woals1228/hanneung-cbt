@@ -43,7 +43,7 @@ const EBOOK_DEFAULT = { title: '한능검 82회 실전 선택지 노트', meta: 
 export function ebookHTML(m) {
   const e = { ...EBOOK_DEFAULT, ...(m?.ebook ?? {}) };
   return `<section class="card books" aria-label="전자책">
-    <a class="book-item" href="${EBOOK_PAGE}">
+    <a class="book-item" href="${esc(e.url || EBOOK_PAGE)}">
       <span class="book-tag">전자책</span>
       <span class="grow"><b>${esc(e.title)}</b><small>${esc(e.meta ?? '')} · 24회 기출 1,200문항 선택지 분석 · 무료 맛보기 10쪽</small></span>
       <span class="book-go" aria-hidden="true">보기 ›</span>

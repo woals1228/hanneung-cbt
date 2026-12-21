@@ -231,6 +231,21 @@
       </div>
     </section>
 
+    <section class="card stack" id="checkout">
+      <h2>💳 구매하기 · 4,900원</h2>
+      <p class="muted small">런칭 특가 4,900원 (정가 8,900원) · 카카오페이 송금 → 주문 메일 → 입금 확인 후 1시간 안에 PDF를 이메일로 보내 드려요.</p>
+      <p class="small"><b>① 송금</b> 휴대폰은 버튼을, PC는 휴대폰 카메라로 QR을 찍어 주세요.</p>
+      <a class="btn btn-primary btn-block" href="https://qr.kakaopay.com/Ej9InXv7V99201711" target="_blank" rel="noopener">카카오페이로 4,900원 송금하기</a>
+      <img class="center" src="ebook/kakaopay-qr.svg" width="200" height="200" alt="카카오페이 송금 QR 코드" style="display:block;margin:0 auto">
+      <form id="order-form" class="stack">
+        <p class="small"><b>② 주문 메일</b> 송금 후 입금자명과 PDF 받을 이메일을 적어 보내 주세요.</p>
+        <label class="small" style="display:grid;gap:4px">입금자명 <input name="payer" type="text" required autocomplete="name"></label>
+        <label class="small" style="display:grid;gap:4px">받을 이메일 <input name="email" type="email" required autocomplete="email"></label>
+        <button class="btn btn-block" type="submit">주문 메일 보내기</button>
+        <p class="small muted">메일 앱이 열리지 않으면 <a class="ebook-link" href="mailto:wjswoals1228@naver.com?subject=%ED%95%9C%EB%8A%A5%EA%B2%80%2082%ED%9A%8C%20%EC%A0%84%EC%9E%90%EC%B1%85%20%EC%A3%BC%EB%AC%B8">wjswoals1228@naver.com</a>으로 입금자명·이메일을 보내 주세요.</p>
+      </form>
+    </section>
+
     <section class="card">
       <h2>자주 묻는 질문</h2>
       <div class="mt-s">
@@ -279,14 +294,15 @@
     // data/monetization.json의 ebook.url이 채워지면 외부 결제 버튼을, 비어 있으면 오픈 준비 중 안내를 보여 줘요.
     function renderBuy() {
       const raw = typeof book?.url === 'string' ? book.url.trim() : '';
-      const url = /^https?:\/\//i.test(raw) ? raw : '';
+      const url = /^https?:\/\//i.test(raw) ? raw : raw.includes('#checkout') ? '#checkout' : '';
+      const ext = url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
       const title = book?.title || '한능검 82회 실전 선택지 노트';
       const meta = book?.meta || 'PDF 71쪽';
       document.querySelectorAll('[data-buy-slot]').forEach(slot => {
         slot.innerHTML = url
-          ? `<a class="btn btn-primary btn-block" href="${esc(url)}" target="_blank" rel="noopener">🛒 실전 선택지 노트 71쪽 구매하기</a>
+          ? `<a class="btn btn-primary btn-block" href="${esc(url)}"${ext}>🛒 실전 선택지 노트 71쪽 구매하기 (4,900원)</a>
              <a class="btn btn-ghost btn-block" href="${SAMPLE}" download>📄 무료 맛보기 10쪽 PDF 먼저 받기</a>
-             <p class="small muted center">${esc(title)} · ${esc(meta)} · 결제는 판매처 페이지에서 진행돼요.</p>`
+             <p class="small muted center">${esc(title)} · ${esc(meta)} · 런칭 특가 4,900원 (정가 8,900원)</p>`
           : `<a class="btn btn-primary btn-block" href="${SAMPLE}" download>📄 무료 맛보기 10쪽 PDF 받기</a>
              <p class="ebook-soon"><b>판매 페이지 오픈 준비 중</b><br>먼저 무료 맛보기 10쪽을 받아보세요!<br>본책 구매 버튼은 준비가 끝나는 대로 이 자리에 열려요.</p>`;
       });
@@ -296,6 +312,14 @@
       .then(res => (res.ok ? res.json() : null))
       .then(json => { book = json?.ebook ?? null; renderBuy(); })
       .catch(() => {});
+
+    // 주문 폼: 서버 없이 메일 앱으로 입금자명·이메일을 보내요.
+    document.getElementById('order-form').addEventListener('submit', ev => {
+      ev.preventDefault();
+      const f = new FormData(ev.target);
+      const body = `입금자명: ${f.get('payer')}\n받을 이메일: ${f.get('email')}\n상품: 한능검 82회 실전 선택지 노트 (4,900원)`;
+      location.href = 'mailto:wjswoals1228@naver.com?subject=' + encodeURIComponent('한능검 82회 전자책 주문') + '&body=' + encodeURIComponent(body);
+    });
 
     // 미리보기 크게 보기
     const shots = [...document.querySelectorAll('.ebook-shot')];
