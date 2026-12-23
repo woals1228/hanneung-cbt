@@ -65,6 +65,13 @@
     .ebook-faq summary { font-size: 14.5px; font-weight: 700; cursor: pointer; }
     .ebook-faq p { margin-top: 6px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
     .ebook-link { color: var(--primary); font-weight: 700; }
+    .ebook-qr { display: block; margin: 0 auto; }
+    .only-mobile { display: none; }
+    @media (max-width: 640px) {
+      .ebook-qr { display: none; }
+      .only-mobile { display: inline; }
+      .only-pc { display: none; }
+    }
 
     /* 미리보기 크게 보기 */
     .ebook-lightbox { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; background: rgb(0 0 0 / 0.86); }
@@ -134,8 +141,9 @@
         <li><b>PDF 2권</b><span>81쪽+76쪽</span></li>
       </ul>
       <div class="ebook-cta" data-buy-slot>
-        <a class="btn btn-primary btn-block" href="ebook/hanneung_82_free_sample.pdf" download>📄 무료 맛보기 10쪽 PDF 받기</a>
-        <p class="ebook-soon"><b>판매 페이지 오픈 준비 중</b><br>먼저 무료 맛보기 10쪽을 받아보세요!<br>본책 구매 버튼은 준비가 끝나는 대로 이 자리에 열려요.</p>
+        <a class="btn btn-primary btn-block" href="#checkout">🛒 노트 + 학습지 구매하기 (7,900원)</a>
+        <a class="btn btn-ghost btn-block" href="ebook/hanneung_82_free_sample.pdf" download>📄 무료 맛보기 10쪽 PDF 먼저 받기</a>
+        <p class="small muted center">한능검 82회 실전 선택지 노트 · PDF 81쪽 + 30일 학습지 76쪽 · 묶음 7,900원</p>
       </div>
     </section>
 
@@ -241,20 +249,21 @@
       <h2>먼저 무료 맛보기 10쪽으로 확인해 보세요</h2>
       <p class="muted small mt-s">본책 앞 10쪽(표지·프롤로그·사용법·목차·82회 시험 전략·빈출 주제 119 지도 일부)을 그대로 담은 A4 10쪽 PDF예요.</p>
       <div class="ebook-cta" data-buy-slot>
-        <a class="btn btn-primary btn-block" href="ebook/hanneung_82_free_sample.pdf" download>📄 무료 맛보기 10쪽 PDF 받기</a>
-        <p class="ebook-soon"><b>판매 페이지 오픈 준비 중</b><br>먼저 무료 맛보기 10쪽을 받아보세요!<br>본책 구매 버튼은 준비가 끝나는 대로 이 자리에 열려요.</p>
+        <a class="btn btn-primary btn-block" href="#checkout">🛒 노트 + 학습지 구매하기 (7,900원)</a>
+        <a class="btn btn-ghost btn-block" href="ebook/hanneung_82_free_sample.pdf" download>📄 무료 맛보기 10쪽 PDF 먼저 받기</a>
+        <p class="small muted center">한능검 82회 실전 선택지 노트 · PDF 81쪽 + 30일 학습지 76쪽 · 묶음 7,900원</p>
       </div>
     </section>
 
     <section class="card stack" id="checkout">
       <h2>💳 묶음 구매하기 · 7,900원</h2>
       <p class="muted small">실전 선택지 노트 81쪽 + 30일 합격 플랜 학습지 76쪽 · 카카오페이 송금 → 주문 메일 → 입금 확인 후 1시간 안에 PDF 2개를 이메일로 보내 드려요.</p>
-      <p class="small"><b>① 송금</b> 휴대폰은 버튼을, PC는 휴대폰 카메라로 QR을 찍어 주세요.</p>
+      <p class="small"><b>① 송금</b> <span class="only-mobile">아래 버튼을 누르면 카카오페이 앱으로 이동해요. 7,900원을 보내 주세요.</span><span class="only-pc">PC에서는 휴대폰 카메라로 아래 QR을 찍어 주세요.</span></p>
       <a class="btn btn-primary btn-block" href="https://qr.kakaopay.com/Ej9InXv7Vf6e02278" target="_blank" rel="noopener">카카오페이로 7,900원 송금하기</a>
-      <img class="center" src="ebook/kakaopay-qr.svg" width="200" height="200" alt="카카오페이 송금 QR 코드" style="display:block;margin:0 auto">
+      <img class="center ebook-qr" src="ebook/kakaopay-qr.svg" width="200" height="200" alt="카카오페이 송금 QR 코드">
       <form id="order-form" class="stack">
         <p class="small"><b>② 주문 메일</b> 송금 후 입금자명과 PDF 받을 이메일을 적어 보내 주세요.</p>
-        <label class="small" style="display:grid;gap:4px">입금자명 <input name="payer" type="text" required autocomplete="name"></label>
+        <label class="small" style="display:grid;gap:4px">입금자명 <input name="payer" type="text" required autocomplete="name" placeholder="카카오페이에 표시되는 보내는 사람 이름"></label>
         <label class="small" style="display:grid;gap:4px">받을 이메일 <input name="email" type="email" required autocomplete="email"></label>
         <button class="btn btn-block" type="submit">주문 메일 보내기</button>
         <p class="small muted">메일 앱이 열리지 않으면 <a class="ebook-link" href="mailto:wjswoals1228@naver.com?subject=%ED%95%9C%EB%8A%A5%EA%B2%80%2082%ED%9A%8C%20%EC%A0%84%EC%9E%90%EC%B1%85%20%EC%A3%BC%EB%AC%B8">wjswoals1228@naver.com</a>으로 입금자명·이메일을 보내 주세요.</p>
@@ -282,7 +291,7 @@
         </details>
         <details class="ebook-faq">
           <summary>파일은 어떻게 보나요? 환불은 되나요?</summary>
-          <p>PDF 두 개(A4 81쪽, 76쪽)로, 태블릿·PC에서 열거나 A4 100% 크기로 인쇄할 수 있어요. 디지털 콘텐츠 특성상 파일을 받은 뒤에는 단순 변심 환불이 어려울 수 있고, 파일이 열리지 않는 등의 문제는 다시 보내 드려요.</p>
+          <p>PDF 두 개(A4 81쪽, 76쪽)로, 태블릿·PC에서 열거나 A4 100% 크기로 인쇄할 수 있어요. 입금 확인 후 1시간 안에 wjswoals1228@naver.com에서 PDF 2개를 메일로 보내 드려요. 디지털 콘텐츠 특성상 파일을 받은 뒤에는 단순 변심 환불이 어려울 수 있고, 파일이 열리지 않는 등의 문제는 다시 보내 드려요.</p>
         </details>
       </div>
     </section>
@@ -326,10 +335,10 @@
              <p class="ebook-soon"><b>판매 페이지 오픈 준비 중</b><br>먼저 무료 맛보기 10쪽을 받아보세요!<br>본책 구매 버튼은 준비가 끝나는 대로 이 자리에 열려요.</p>`;
       });
     }
-    renderBuy();
+    // 기본 HTML이 이미 판매 중인 버튼이라, JSON을 못 불러와도 '준비 중' 안내로 바뀌지 않게 해요.
     fetch('data/monetization.json', { cache: 'no-cache' })
       .then(res => (res.ok ? res.json() : null))
-      .then(json => { book = json?.ebook ?? null; renderBuy(); })
+      .then(json => { book = json?.ebook ?? null; if (book) renderBuy(); })
       .catch(() => {});
 
     // 주문 폼: 서버 없이 메일 앱으로 입금자명·이메일을 보내요.
