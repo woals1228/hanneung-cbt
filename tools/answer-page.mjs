@@ -68,6 +68,16 @@ const faqLd = JSON.stringify({
   mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 }).replace(/</g, '\\u003c');
 
+// 앱의 ebookHTML(js/views/books.js)과 같은 마크업이에요. 그 파일은 브라우저 전용 코드를 불러와서 여기서 못 써요.
+const { ebook } = JSON.parse(fs.readFileSync('data/monetization.json', 'utf8'));
+const ebookCard = `<section class="card books" aria-label="전자책">
+      <a class="book-item" href="ebook.html">
+        <span class="book-tag">전자책</span>
+        <span class="grow"><b>${esc(ebook.title)}</b><small>${esc(ebook.meta)} · 묶음 7,900원 · 무료 맛보기 10쪽</small></span>
+        <span class="book-go" aria-hidden="true">보기 ›</span>
+      </a>
+    </section>`;
+
 const html = `<!doctype html>
 <html lang="ko">
 <head>
@@ -102,6 +112,7 @@ const html = `<!doctype html>
       ${table}
       <a class="btn btn-primary btn-block mt" href="./#/grade">내 답 넣고 점수·급수 보기 (가채점)</a>
     </section>
+    ${ebookCard}
     <section class="card stack">
       <h2>가채점은 이렇게 해요</h2>
       <p>1. 기억나는 내 답을 번호마다 누르거나, 숫자 50개를 한 줄로 붙여 넣어요.</p>
@@ -120,7 +131,7 @@ const html = `<!doctype html>
 `;
 fs.writeFileSync(`${round}.html`, html);
 
-const pages = ['', ...exams.filter(e => fs.existsSync(`${e.round}.html`)).map(e => `${e.round}.html`), ...(fs.existsSync('privacy.html') ? ['privacy.html'] : [])];
+const pages = ['', ...exams.filter(e => fs.existsSync(`${e.round}.html`)).map(e => `${e.round}.html`), ...['privacy.html', 'ebook.html'].filter(p => fs.existsSync(p))];
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
