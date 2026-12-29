@@ -31,5 +31,7 @@ revoke all on function public.purge_old_records() from public, anon, authenticat
 
 select cron.schedule('purge-old-records', '0 18 * * *', 'select public.purge_old_records()');
 
+notify pgrst, 'reload schema';
+
 -- 확인: purge-old-records 한 줄이 나오면 켜진 거예요.
 select jobname, schedule, active from cron.job where jobname = 'purge-old-records';
