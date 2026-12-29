@@ -40,7 +40,7 @@ const page = (body, n, total) => `<!doctype html><meta charset="utf-8"><style>
 .tag{color:#1f4e79;font-size:34px;font-weight:700}.big{font-size:84px;font-weight:800;line-height:1.25;margin:28px 0}.sub{font-size:40px;color:#5d6876;line-height:1.5}
 .box{background:#fff;border-radius:32px;padding:48px;margin-top:36px;font-size:40px;line-height:1.6}.list{display:grid;gap:26px}.list div{display:flex;flex-direction:column}.list b{color:#1f4e79}.list span{font-size:36px}
 .trap{background:#f7e4e2;color:#b23a3a}.ans{background:#1f4e79;color:#fff}.grow{flex:1}.foot{display:flex;justify-content:space-between;font-size:30px;color:#5d6876}
-.choices{display:grid;gap:18px;font-size:38px}.choices div{background:#fff;border-radius:20px;padding:22px 30px}</style>
+.choices{display:grid;gap:18px;font-size:34px}.choices div{background:#fff;border-radius:20px;padding:22px 30px}</style>
 <div class="grow">${body}</div><div class="foot"><span>한능검 CBT · 무료 기출 CBT</span><span>${n}/${total}</span></div>`;
 
 function shoot(dir, name, html) {
@@ -84,7 +84,7 @@ post(path.join(out, '2-헷갈리는짝'), [
 // ③ 사료 퀴즈
 const C = ['①', '②', '③', '④', '⑤'];
 post(path.join(out, '3-사료퀴즈'), [
-  `<p class="tag">오늘의 사료 퀴즈 · ${esc(q3.era)}</p><div class="box" style="margin-top:24px;padding:36px;font-size:36px">${esc(q3.passage)}</div><p class="sub" style="margin:28px 0;color:#1d232b;font-weight:700">${esc(q3.question)}</p><div class="choices">${q3.choices.map((c, i) => `<div>${C[i]} ${esc(c)}</div>`).join('')}</div><p class="sub" style="margin-top:24px">정답은 다음 장에 👉</p>`,
+  `<p class="tag">오늘의 사료 퀴즈 · ${esc(q3.era)}</p><div class="box" style="margin-top:24px;padding:32px;font-size:32px">${esc(q3.passage)}</div><p class="sub" style="margin:28px 0;color:#1d232b;font-weight:700">${esc(q3.question)}</p><div class="choices">${q3.choices.map((c, i) => `<div>${C[i]} ${esc(c)}</div>`).join('')}</div><p class="sub" style="margin-top:24px">정답은 다음 장에 👉</p>`,
   `<p class="tag">정답</p><div class="box ans">${C[q3.answer - 1]} ${esc(q3.choices[q3.answer - 1])}</div><div class="box">${esc(q3.keyPoint ?? q3.explanation)}</div>`,
   CTA,
 ], `오늘의 사료 퀴즈 ✍️ 정답 번호를 댓글로 남겨 보세요!\n\n(${q3.era} · ${q3.topic})${tail}`);
