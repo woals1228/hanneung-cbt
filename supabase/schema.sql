@@ -7,7 +7,8 @@ create table if not exists public.events (
   kind text not null check (kind in (
     'visit', 'standalone', 'answer', 'explain_open', 'more', 'anniv', 'outlink', 'video_open',
     'eve_start', 'eve_submit', 'fav', 'push_sub', 'push_open',
-    'survey_next_yes', 'survey_next_no', 'survey_cbt_yes', 'survey_cbt_no'
+    'survey_next_yes', 'survey_next_no', 'survey_cbt_yes', 'survey_cbt_no',
+    'ebook_card', 'ebook_view', 'ebook_sample', 'ebook_buy', 'ebook_pay', 'ebook_order'
   )),
   platform text not null check (platform in ('android', 'ios', 'inapp', 'other')),
   src text, -- 유입 채널(?s= 코드, source.sql 참고)

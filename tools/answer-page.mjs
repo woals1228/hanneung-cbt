@@ -125,7 +125,12 @@ const html = `<!doctype html>
       <a class="btn btn-ghost btn-block" href="./">한국사 CBT 열기</a>
       ${others ? `<p class="muted small mt">${others}</p>` : ''}
     </section>
+    <p class="muted small center"><a href="privacy.html">개인정보 처리방침</a></p>
   </main>
+  <script type="module">
+    import { track } from './js/track.js';
+    document.querySelector('a[href="ebook.html"]').addEventListener('click', () => track('ebook_card'));
+  </script>
 </body>
 </html>
 `;

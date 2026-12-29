@@ -308,6 +308,7 @@
     <section class="card">
       <p class="small muted">기출 문항의 지문·선지·해설 원문은 국사편찬위원회 저작물이므로 싣지 않았어요. 선택지 표현 요약·빈도 분석은 직접 정리한 것이며, PDF는 구매자 개인 학습용이에요. 무단 복제·재배포·재판매는 금지해요.</p>
       <p class="small mt"><a class="ebook-link" href="./">← 한국사 CBT에서 무료로 기출 풀기</a></p>
+      <p class="small mt-s"><a class="ebook-link" href="privacy.html">개인정보 처리방침</a></p>
       <p class="small mt-s muted">82회 일정은 국사편찬위원회 보도자료(2026-12-11) 기준이에요. 응시 전 한능검 누리집 공지를 다시 확인해 주세요.</p>
     </section>
   </main>
@@ -395,6 +396,18 @@
       else if (e.key === 'ArrowRight') open(idx + 1);
     });
   })();
+  </script>
+  <script type="module">
+    // 판매 동선 집계: 어디서 그만두는지 보려고 하루 한 번씩만 세요. 입금자명·이메일은 보내지 않아요.
+    import { track } from './js/track.js';
+    track('ebook_view');
+    document.addEventListener('click', e => {
+      const href = e.target.closest('a')?.getAttribute('href') ?? '';
+      if (href.endsWith('_free_sample.pdf')) track('ebook_sample');
+      else if (href === '#checkout') track('ebook_buy');
+      else if (href.startsWith('https://qr.kakaopay.com/')) track('ebook_pay');
+    });
+    document.getElementById('order-form').addEventListener('submit', () => track('ebook_order'));
   </script>
 </body>
 </html>
