@@ -188,6 +188,12 @@ export function nextExam(today) {
   return db.exams.find(e => e.date >= today) ?? null;
 }
 
+// 화면 문구용 '82회 '. 시험이 지나면 다음 회차로 바뀌고, 일정이 없으면 빈 글이에요.
+export const roundLabel = today => {
+  const exam = nextExam(today);
+  return exam ? `${exam.round}회 ` : '';
+};
+
 // 전야제: 그 회차를 위해 새로 쓴 문제(eve: 회차)만, 시대 순서대로
 export function eveQuestions(exam, today) {
   return availableQuestions(today)

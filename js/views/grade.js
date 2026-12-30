@@ -5,6 +5,7 @@ import { esc, CIRCLED, toast, confirmModal } from '../ui.js';
 import { shareHongpae } from '../gwageo.js';
 import { ebookHTML } from './books.js';
 
+// 회차를 더하면 store.js BACKUP_KEYS에도 'hcbt.grade{회}'를 넣어요.
 const ROUNDS = [
   { round: 81, from: '2026-11-28', until: '2026-12-12' },
   { round: 82, from: '2027-02-13', until: '2027-02-27' },
@@ -36,6 +37,12 @@ export function render(el) {
       return `<section class="card grade-wait">
         <p><b>${days > 0 ? `시험까지 ${dday(days)}` : '정답 발표를 기다리고 있어요'}</b></p>
         <p class="muted small">시험이 끝나면 가답안을 바로 올리고, 국사편찬위원회 정답이 나오면 공식 정답으로 바꿔요. 그 전에 기억나는 내 답을 넣어 두면, 다시 열었을 때 점수가 바로 보여요.</p>
+      </section>`;
+    }
+    if (!filled) {
+      return `<section class="card grade-wait">
+        <p><b>${key.provisional ? '가답안이' : '공식 정답이'} 올라왔어요</b></p>
+        <p class="muted small">아래에 내 답을 넣으면 점수와 예상 급수가 바로 나와요.</p>
       </section>`;
     }
     const scored = Array.from({ length: COUNT }, (_, i) => i + 1).filter(n => picks[n]);

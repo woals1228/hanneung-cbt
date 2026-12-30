@@ -128,7 +128,7 @@ export function addResult(result) {
 // ── 기록 백업 코드 ── 아이폰 사파리와 홈 화면 앱은 저장소가 따로라서, 코드로 기록을 옮겨요.
 // 풀이 기록·목표·계획표·가채점 답, 익명 ID와 유입 채널(서버 기록이 이어지게)을 JSON으로 묶어요.
 // gzip이 되는 브라우저는 'HCBT2:'(압축), 안 되면 'HCBT1:'(그대로) + base64예요. 읽을 때는 둘 다 받아요.
-const BACKUP_KEYS = [KEY, 'hcbt.goal', 'hcbt.plan', 'hcbt.grade81', 'hcbt.anon', 'hcbt.src'];
+const BACKUP_KEYS = [KEY, 'hcbt.goal', 'hcbt.plan', 'hcbt.grade81', 'hcbt.grade82', 'hcbt.order', 'hcbt.anon', 'hcbt.src'];
 const canGzip = typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
 
 const bytesToBase64 = bytes => {

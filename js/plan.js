@@ -85,15 +85,20 @@ export function buildPlan(plan, exam) {
 
 export const planDay = (days, date) => days.find(d => d.date === date) ?? null;
 
-// 그날 할 일 링크. 주제는 그날 그 주제 문제를 하나라도 풀면 끝낸 것으로 봐요.
+// 그날 할 일 링크. 주제는 그날 그 주제 문제를 하나라도 풀면, 나머지는 그 방식으로 채점했으면 끝낸 것으로 봐요.
 export function dayLinks(day) {
-  const solved = new Set(store.getState().attempts.filter(a => a.day === day.date).map(a => a.q));
+  const attempts = store.getState().attempts.filter(a => a.day === day.date);
+  const solved = new Set(attempts.map(a => a.q));
+  const did = (...modes) => attempts.some(a => modes.includes(a.mode));
   switch (day.kind) {
-    case 'diag':
+    case 'diag': {
+      // 둘 중 하나만 해도 진단은 끝이에요.
+      const done = did('past', 'exam', 'test');
       return [
-        { title: '실전 모의고사 50문항', sub: '80분 · 명식표가 바로 채워져요', href: '#/exam' },
-        { title: '시간이 없으면 10문항 진단', sub: '약 5분', href: '#/quiz?mode=test' },
+        { title: '실전 모의고사 50문항', sub: '80분 · 명식표가 바로 채워져요', href: '#/exam', done },
+        { title: '시간이 없으면 10문항 진단', sub: '약 5분', href: '#/quiz?mode=test', done },
       ];
+    }
     case 'era':
       return day.topics.map(f => ({
         title: f.topic,
@@ -105,16 +110,16 @@ export function dayLinks(day) {
       const weakest = eraReport().filter(r => r.level).sort((a, b) => b.lose - a.lose)[0];
       return [
         weakest
-          ? { title: `${weakest.era} 다시 보기`, sub: `놓치는 점수 약 ${weakest.lose}점`, href: `#/quiz?mode=era&era=${encodeURIComponent(weakest.era)}` }
+          ? { title: `${weakest.era} 다시 보기`, sub: `놓치는 점수 약 ${weakest.lose}점`, href: `#/quiz?mode=era&era=${encodeURIComponent(weakest.era)}`, done: did('era') }
           : { title: '명식표에서 약한 시대 찾기', sub: '마이 화면', href: '#/stats' },
-        { title: '오답노트 복습', sub: '틀린 문제 다시', href: '#/quiz?mode=wrong' },
-        ...(day.mock ? [{ title: '기출 모의고사 1회', sub: '50문항 · 80분', href: '#/exam' }] : []),
+        { title: '오답노트 복습', sub: '틀린 문제 다시', href: '#/quiz?mode=wrong', done: did('wrong', 'review', 'retry') },
+        ...(day.mock ? [{ title: '기출 모의고사 1회', sub: '50문항 · 80분', href: '#/exam', done: did('past') }] : []),
       ];
     }
     case 'review':
-      return [{ title: '82회 빈출 예측 훑어보기', sub: '많이 나온 주제와 최근 늘어난 주제', href: '#/hot' }];
+      return [{ title: `${data.roundLabel(day.date)}빈출 예측 훑어보기`, sub: '많이 나온 주제와 최근 늘어난 주제', href: '#/hot', done: did('hot', 'topic') }];
     case 'eve':
-      return [{ title: '전야제 문제 풀기', sub: '빈출 주제로 새로 만든 문제', href: '#/quiz?mode=eve' }];
+      return [{ title: '전야제 문제 풀기', sub: '빈출 주제로 새로 만든 문제', href: '#/quiz?mode=eve', done: did('eve') }];
     default:
       return [];
   }
