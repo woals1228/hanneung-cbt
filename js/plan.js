@@ -117,9 +117,8 @@ export function dayLinks(day) {
       ];
     }
     case 'review':
+    case 'eve': // 82회 전야제 문제가 앱에 없어서 빈출 예측으로 이어요
       return [{ title: `${data.roundLabel(day.date)}빈출 예측 훑어보기`, sub: '많이 나온 주제와 최근 늘어난 주제', href: '#/hot', done: did('hot', 'topic') }];
-    case 'eve':
-      return [{ title: '전야제 문제 풀기', sub: '빈출 주제로 새로 만든 문제', href: '#/quiz?mode=eve', done: did('eve') }];
     default:
       return [];
   }

@@ -22,7 +22,7 @@ const addDays = (d, n) => new Date(Date.parse(d) + n * 86400000).toISOString().s
 
 function message() {
   const exam = exams.find(e => addDays(e.date, -1) === today);
-  if (exam) return { title: `🌙 제${exam.round}회 전야제`, body: '빈출 주제 50문제가 열렸어요. 내일 시험 전 마지막 점검!', url: '#/quiz?mode=eve' };
+  if (exam) return { title: `🌙 제${exam.round}회 전야제`, body: '내일 시험 전에 빈출 주제를 한 번 더 훑어봐요', url: '#/hot' };
   const anniv = anniversaries.find(a => a.date === today.slice(5));
   if (anniv) return { title: `오늘은 ${anniv.name}`, body: '기념일 퀴즈 한 문제 풀고 가요', url: `#/quiz?mode=anniv&date=${anniv.date}` };
   const next = exams.find(e => e.date >= today);
