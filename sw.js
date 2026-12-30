@@ -11,6 +11,8 @@ const SHELL = [
   '82.html',
   'ebook.html',
   'ebook/kakaopay-qr.svg',
+  'ebook/kakaopay-qr-4900.svg',
+  'ebook/kakaopay-qr-9900.svg',
   'manifest.webmanifest',
   'css/style.css',
   'js/app.js',

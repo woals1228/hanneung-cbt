@@ -386,11 +386,11 @@
     const MAIL = 'wjswoals1228@naver.com';
     const orderForm = document.getElementById('order-form');
     // pay: 카카오페이 송금 링크는 금액이 정해져 있어서 상품마다 따로 있어야 해요. 비어 있으면 '준비 중'으로 보이고 주문을 막아요.
-    // shortcut: QR 이미지는 7,900원용 하나뿐, 새 상품 링크를 넣을 때 QR도 상품별로 나눠요.
+    // qr: pay 링크를 그대로 담은 이미지예요. 링크를 바꾸면 QR도 다시 만들어요.
     const PRODUCTS = {
-      note: { name: '한능검 82회 실전 선택지 노트 + 30일 합격 플랜 학습지', price: '7,900원', pay: 'https://qr.kakaopay.com/Ej9InXv7Vf6e02278' },
-      mock: { name: '한능검 82회 예상 50문항(시험지·OMR·해설)', price: '4,900원', pay: '' },
-      set: { name: '합본: 한능검 82회 실전 선택지 노트 + 30일 합격 플랜 학습지 + 예상 50문항(시험지·OMR·해설)', price: '9,900원', pay: '' },
+      note: { name: '한능검 82회 실전 선택지 노트 + 30일 합격 플랜 학습지', price: '7,900원', pay: 'https://qr.kakaopay.com/Ej9InXv7Vf6e02278', qr: 'ebook/kakaopay-qr.svg' },
+      mock: { name: '한능검 82회 예상 50문항(시험지·OMR·해설)', price: '4,900원', pay: 'https://qr.kakaopay.com/28100601100008965893313999205799', qr: 'ebook/kakaopay-qr-4900.svg' },
+      set: { name: '합본: 한능검 82회 실전 선택지 노트 + 30일 합격 플랜 학습지 + 예상 50문항(시험지·OMR·해설)', price: '9,900원', pay: 'https://qr.kakaopay.com/281006011000089658933139135609170', qr: 'ebook/kakaopay-qr-9900.svg' },
     };
     const product = () => PRODUCTS[new FormData(orderForm).get('product')];
     function renderProduct() {
@@ -398,7 +398,10 @@
       document.querySelectorAll('[data-p]').forEach(el => { el.textContent = p[el.dataset.p]; });
       document.getElementById('pay-soon').hidden = !!p.pay;
       document.getElementById('pay-step').hidden = orderForm.hidden = !p.pay;
-      if (p.pay) document.querySelector('#pay-step a').href = p.pay;
+      if (p.pay) {
+        document.querySelector('#pay-step a').href = p.pay;
+        document.querySelector('#pay-step img').src = p.qr;
+      }
     }
     document.querySelectorAll('[name="product"]').forEach(el => el.addEventListener('change', renderProduct));
     renderProduct(); // 뒤로 가기로 돌아오면 브라우저가 고른 상품을 되살려서 처음에도 맞춰요
