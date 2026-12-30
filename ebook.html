@@ -266,7 +266,11 @@
         <label class="small" style="display:grid;gap:4px">입금자명 <input name="payer" type="text" required autocomplete="name" placeholder="카카오페이에 표시되는 보내는 사람 이름"></label>
         <label class="small" style="display:grid;gap:4px">받을 이메일 <input name="email" type="email" required autocomplete="email"></label>
         <button class="btn btn-block" type="submit">주문 메일 보내기</button>
-        <p class="small muted">메일 앱이 열리지 않으면 <a class="ebook-link" href="mailto:wjswoals1228@naver.com?subject=%ED%95%9C%EB%8A%A5%EA%B2%80%2082%ED%9A%8C%20%EC%A0%84%EC%9E%90%EC%B1%85%20%EC%A3%BC%EB%AC%B8">wjswoals1228@naver.com</a>으로 입금자명·이메일을 보내 주세요.</p>
+        <p class="small muted">메일 앱이 열리지 않으면 아래에서 복사해, 쓰시는 메일(네이버·지메일 등)에 붙여 넣어 보내 주세요. 받는 주소: <b>wjswoals1228@naver.com</b></p>
+        <button class="btn btn-ghost btn-block" type="button" data-copy="addr">메일 주소 복사</button>
+        <button class="btn btn-ghost btn-block" type="button" data-copy="order">주문 내용 복사</button>
+        <p class="small" id="copy-msg" role="status"></p>
+        <textarea id="copy-text" rows="4" readonly hidden aria-label="직접 복사할 내용" style="width:100%"></textarea>
       </form>
     </section>
 
@@ -352,11 +356,33 @@
       .catch(() => {});
 
     // 주문 폼: 서버 없이 메일 앱으로 입금자명·이메일을 보내요.
-    document.getElementById('order-form').addEventListener('submit', ev => {
+    const MAIL = 'wjswoals1228@naver.com';
+    const orderForm = document.getElementById('order-form');
+    const orderText = () => {
+      const f = new FormData(orderForm);
+      return `입금자명: ${f.get('payer')}\n받을 이메일: ${f.get('email')}\n상품: 한능검 82회 실전 선택지 노트 + 30일 합격 플랜 학습지 (7,900원)`;
+    };
+    orderForm.addEventListener('submit', ev => {
       ev.preventDefault();
-      const f = new FormData(ev.target);
-      const body = `입금자명: ${f.get('payer')}\n받을 이메일: ${f.get('email')}\n상품: 한능검 82회 실전 선택지 노트 + 30일 합격 플랜 학습지 (7,900원)`;
-      location.href = 'mailto:wjswoals1228@naver.com?subject=' + encodeURIComponent('한능검 82회 전자책 주문') + '&body=' + encodeURIComponent(body);
+      location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('한능검 82회 전자책 주문') + '&body=' + encodeURIComponent(orderText());
+    });
+    // 메일 앱이 없을 때: 복사해서 웹메일로 보내요. 자동 복사가 막히면 글자를 보여 주고 직접 복사하게 해요.
+    orderForm.addEventListener('click', async ev => {
+      const kind = ev.target.closest('[data-copy]')?.dataset.copy;
+      if (!kind || (kind === 'order' && !orderForm.reportValidity())) return;
+      const text = kind === 'addr' ? MAIL : orderText();
+      const msg = document.getElementById('copy-msg');
+      const box = document.getElementById('copy-text');
+      try {
+        await navigator.clipboard.writeText(text);
+        box.hidden = true;
+        msg.textContent = kind === 'addr' ? '메일 주소를 복사했어요. 받는 사람 칸에 붙여 넣어 주세요.' : '주문 내용을 복사했어요. 메일 본문에 붙여 넣어 보내 주세요.';
+      } catch {
+        box.value = text;
+        box.hidden = false;
+        box.select();
+        msg.textContent = '자동 복사가 안 돼요. 아래 글자를 길게 누르거나 Ctrl+C로 복사해 주세요.';
+      }
     });
 
     // 미리보기 크게 보기
@@ -408,6 +434,8 @@
       else if (href.startsWith('https://qr.kakaopay.com/')) track('ebook_pay');
     });
     document.getElementById('order-form').addEventListener('submit', () => track('ebook_order'));
+    // 메일 앱 없이 주문 내용을 복사한 것도 주문으로 세요(하루 한 번만 세서 겹치지 않아요).
+    document.querySelector('[data-copy="order"]').addEventListener('click', e => { if (e.target.form.checkValidity()) track('ebook_order'); });
   </script>
 </body>
 </html>
