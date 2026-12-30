@@ -58,7 +58,7 @@ function post(dir, slides, caption) {
 
 const CTA = `<p class="tag">무료로 더 풀기</p><p class="big">기출 24회<br>실전 CBT</p><p class="sub">보기마다 틀린 이유 해설<br>틀린 문제는 1·3·7일 뒤 자동 복습</p>
   <div class="box">프로필 링크 → <b>사파리·크롬으로 열기</b><br>→ 홈 화면에 추가</div>`;
-const TAGS = '#한능검 #한국사능력검정시험 #한능검심화 #한능검81회 #한국사 #한국사공부 #공스타그램 #공시생 #취준생';
+const TAGS = '#한능검 #한국사능력검정시험 #한능검심화 #한능검82회 #한국사 #한국사공부 #공스타그램 #공시생 #취준생';
 const tail = `\n\n📌 저장해 두고 시험 전에 다시 보기\n👉 무료 CBT는 프로필 링크에서 (⋯ → 외부 브라우저로 열기)\n\n${TAGS}`;
 
 // ① 빈출 개념
@@ -87,7 +87,7 @@ post(path.join(out, '3-사료퀴즈'), [
   `<p class="tag">오늘의 사료 퀴즈 · ${esc(q3.era)}</p><div class="box" style="margin-top:24px;padding:32px;font-size:32px">${esc(q3.passage)}</div><p class="sub" style="margin:28px 0;color:#1d232b;font-weight:700">${esc(q3.question)}</p><div class="choices">${q3.choices.map((c, i) => `<div>${C[i]} ${esc(c)}</div>`).join('')}</div><p class="sub" style="margin-top:24px">정답은 다음 장에 👉</p>`,
   `<p class="tag">정답</p><div class="box ans">${C[q3.answer - 1]} ${esc(q3.choices[q3.answer - 1])}</div><div class="box">${esc(q3.keyPoint ?? q3.explanation)}</div>`,
   CTA,
-], `오늘의 사료 퀴즈 ✍️ 정답 번호를 댓글로 남겨 보세요!\n\n(${q3.era} · ${q3.topic})${tail}`);
+], `오늘의 사료 퀴즈 ✍️ 정답 번호를 댓글로 남겨 보세요!\n\n(${q3.era})${tail}`);
 
 used.topics.push(c1.topic);
 used.pairs.push(pairKey(p2.a.topic, p2.b.topic));
