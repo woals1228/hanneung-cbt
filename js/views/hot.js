@@ -1,6 +1,6 @@
 // 다음 회차 빈출 예측: 57~80회 심화 24번을 분석한 주제별 출제 횟수(data/frequency.json)
 import * as data from '../data.js';
-import { todayStr, addDays, formatShort } from '../dates.js';
+import { todayStr } from '../dates.js';
 import { esc } from '../ui.js';
 import { GRADE } from './grade.js';
 
@@ -16,7 +16,7 @@ const rowHTML = (f, today) => {
     : `<li><div class="list-row">${inner}</div></li>`;
 };
 
-// 전야제 50문제: 시험 전날부터 열려요. 그 전에는 언제 열리는지 알려 줘요.
+// 전야제 문제: 앱에 그 회차 문제가 있을 때만 시험 전날부터 보여요(82회는 유료 판매 검토로 빠져 있어요).
 function eveHTML() {
   const today = todayStr();
   const exam = data.nextExam(today);
@@ -24,7 +24,7 @@ function eveHTML() {
   const n = data.eveQuestions(exam, today).length;
   return n
     ? `<section class="card card-eve"><p class="eyebrow">제${exam.round}회 전야제</p><h2>빈출 주제 ${n}문제가 열렸어요</h2><a class="btn btn-inverse btn-block" href="#/quiz?mode=eve">전야제 풀기</a></section>`
-    : `<section class="card"><p class="small">🌙 <b>제${exam.round}회 전야제</b> — 빈출 주제로 새로 만든 50문제가 시험 전날인 ${formatShort(addDays(exam.date, -1))}에 이 화면에 열려요.</p></section>`;
+    : '';
 }
 
 // 공부 도구: 읽고 외우기 → 훈련. 기출·모의고사는 '기출·모의' 탭에 있어요.

@@ -91,7 +91,7 @@ function specialCardsHTML(today) {
       cards.push(`<section class="card card-eve">
         <p class="eyebrow">${eve ? '🔥 전야제' : '💪 시험 당일'}</p>
         <h2>${eve ? `내일은 제${exam.round}회 한능검!` : `오늘은 제${exam.round}회 시험 날!`}</h2>
-        <p>${eve ? '시험에 자주 나오는 주제만 모았어요. 마지막으로 한 번 더 풀어 보세요.' : '시험장 가기 전에 빈출 주제를 가볍게 훑어보세요.'}</p>
+        <p>${eve && count ? '시험에 자주 나오는 주제만 모았어요. 마지막으로 한 번 더 풀어 보세요.' : '시험장 가기 전에 빈출 주제를 가볍게 훑어보세요.'}</p>
         ${count ? `<a class="btn btn-inverse btn-block" href="#/quiz?mode=eve">전야제 문제 ${count}개 풀기</a>` : ''}
       </section>`);
     }

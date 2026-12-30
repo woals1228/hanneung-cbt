@@ -158,7 +158,7 @@
         <legend class="muted small">고른 상품이 아래 주문 내용에 적혀요.</legend>
         <label><input type="radio" name="product" value="note" form="order-form" checked> <span class="grow"><b>선택지 노트 + 30일 학습지</b><small>PDF 81쪽 + 76쪽</small></span> <b>7,900원</b></label>
         <label><input type="radio" name="product" value="mock" form="order-form"> <span class="grow"><b>82회 예상 50문항</b><small>시험지 + OMR + 해설 PDF</small></span> <b>4,900원</b></label>
-        <label><input type="radio" name="product" value="set" form="order-form"> <span class="grow"><b>합본: 선택지 노트 + 예상 50문항</b><small>PDF 81쪽 + 시험지·OMR·해설</small></span> <b>9,900원</b></label>
+        <label><input type="radio" name="product" value="set" form="order-form"> <span class="grow"><b>합본: 노트 + 학습지 + 예상 50문항</b><small>PDF 81쪽 + 76쪽 + 시험지·OMR·해설</small></span> <b>9,900원</b></label>
       </fieldset>
       <a class="btn btn-primary btn-block" href="#checkout">고른 상품 구매하기</a>
       <details class="ebook-faq">
@@ -390,7 +390,7 @@
     const PRODUCTS = {
       note: { name: '한능검 82회 실전 선택지 노트 + 30일 합격 플랜 학습지', price: '7,900원', pay: 'https://qr.kakaopay.com/Ej9InXv7Vf6e02278' },
       mock: { name: '한능검 82회 예상 50문항(시험지·OMR·해설)', price: '4,900원', pay: '' },
-      set: { name: '합본: 한능검 82회 실전 선택지 노트 + 예상 50문항(시험지·OMR·해설)', price: '9,900원', pay: '' },
+      set: { name: '합본: 한능검 82회 실전 선택지 노트 + 30일 합격 플랜 학습지 + 예상 50문항(시험지·OMR·해설)', price: '9,900원', pay: '' },
     };
     const product = () => PRODUCTS[new FormData(orderForm).get('product')];
     function renderProduct() {
