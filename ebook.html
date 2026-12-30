@@ -64,6 +64,11 @@
     .ebook-faq:last-child { border-bottom: 0; padding-bottom: 0; }
     .ebook-faq summary { font-size: 14.5px; font-weight: 700; cursor: pointer; }
     .ebook-faq p { margin-top: 6px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .ebook-pick { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+    .ebook-pick label { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+    .ebook-pick label:has(:checked) { border-color: var(--primary); background: var(--primary-soft); }
+    .ebook-pick small { display: block; color: var(--muted); }
+    #checkout [hidden] { display: none; }
     .ebook-link { color: var(--primary); font-weight: 700; }
     .ebook-qr { display: block; margin: 0 auto; }
     .only-mobile { display: none; }
@@ -145,6 +150,25 @@
         <a class="btn btn-ghost btn-block" href="ebook/hanneung_82_free_sample.pdf" download>📄 무료 맛보기 10쪽 PDF 먼저 받기</a>
         <p class="small muted center">한능검 82회 실전 선택지 노트 · PDF 81쪽 + 30일 학습지 76쪽 · 묶음 7,900원</p>
       </div>
+    </section>
+
+    <section class="card stack" id="products">
+      <h2>상품 고르기</h2>
+      <fieldset class="ebook-pick">
+        <legend class="muted small">고른 상품이 아래 주문 내용에 적혀요.</legend>
+        <label><input type="radio" name="product" value="note" form="order-form" checked> <span class="grow"><b>선택지 노트 + 30일 학습지</b><small>PDF 81쪽 + 76쪽</small></span> <b>7,900원</b></label>
+        <label><input type="radio" name="product" value="mock" form="order-form"> <span class="grow"><b>82회 예상 50문항</b><small>시험지 + OMR + 해설 PDF</small></span> <b>4,900원</b></label>
+        <label><input type="radio" name="product" value="set" form="order-form"> <span class="grow"><b>합본: 선택지 노트 + 예상 50문항</b><small>PDF 81쪽 + 시험지·OMR·해설</small></span> <b>9,900원</b></label>
+      </fieldset>
+      <a class="btn btn-primary btn-block" href="#checkout">고른 상품 구매하기</a>
+      <details class="ebook-faq">
+        <summary>예상 50문항 맛보기 1문제</summary>
+        <p>• 남을 죽인 사람은 바로 목숨으로 갚게 한다.<br>• 남을 다치게 한 사람은 곡식으로 물어낸다.<br>• 남의 것을 훔친 사람은 종으로 삼는다. 죄를 벗으려면 한 사람마다 50만 전을 내야 한다.<br>- 『한서』</p>
+        <p><b>자료의 법이 있었던 나라에 대한 설명으로 옳은 것은?</b></p>
+        <p>① 상·대부·장군 등의 관직을 두었다<br>② 여러 가(加)가 사출도를 맡아 다스렸다<br>③ 제가 회의에서 나라의 큰일을 정하였다<br>④ 신지·읍차가 각 소국을 이끌었다<br>⑤ 10월에 무천이라는 제사를 지냈다</p>
+        <p><b>정답 ①</b> 자료의 살인·상해·도둑질을 벌하는 세 조항과 50만 전으로 보아 자료의 나라는 8조법이 있던 고조선이에요. 고조선은 왕 아래 상·대부·장군 등의 관직을 두었어요. 사출도는 부여, 제가 회의는 고구려, 신지·읍차는 삼한, 무천은 동예와 관련 있어요.</p>
+      </details>
+      <p class="muted small">예상 50문항은 제57~80회 빈출 주제로 새로 쓴 문제예요. 실제 82회 시험 문제가 아니고, 적중을 보장하지 않아요.</p>
     </section>
 
     <section class="card stack">
@@ -256,11 +280,14 @@
     </section>
 
     <section class="card stack" id="checkout">
-      <h2>💳 묶음 구매하기 · 7,900원</h2>
-      <p class="muted small">실전 선택지 노트 81쪽 + 30일 합격 플랜 학습지 76쪽 · 카카오페이 송금 → 주문 메일 → 입금 확인 후 1시간 안에 PDF 2개를 이메일로 보내 드려요.</p>
-      <p class="small"><b>① 송금</b> <span class="only-mobile">아래 버튼을 누르면 카카오페이 앱으로 이동해요. 7,900원을 보내 주세요.</span><span class="only-pc">PC에서는 휴대폰 카메라로 아래 QR을 찍어 주세요.</span></p>
-      <a class="btn btn-primary btn-block" href="https://qr.kakaopay.com/Ej9InXv7Vf6e02278" target="_blank" rel="noopener">카카오페이로 7,900원 송금하기</a>
+      <h2>💳 구매하기 · <span data-p="price">7,900원</span></h2>
+      <p class="muted small"><span data-p="name">한능검 82회 실전 선택지 노트 + 30일 합격 플랜 학습지</span> · 카카오페이 송금 → 주문 메일 → 입금 확인 후 1시간 안에 PDF를 이메일로 보내 드려요. <a class="ebook-link" href="#products">상품 바꾸기</a></p>
+      <p class="ebook-soon" id="pay-soon" role="status" hidden><b>이 상품은 준비 중이에요</b></p>
+      <div class="stack" id="pay-step">
+      <p class="small"><b>① 송금</b> <span class="only-mobile">아래 버튼을 누르면 카카오페이 앱으로 이동해요. <span data-p="price">7,900원</span>을 보내 주세요.</span><span class="only-pc">PC에서는 휴대폰 카메라로 아래 QR을 찍어 주세요.</span></p>
+      <a class="btn btn-primary btn-block" href="https://qr.kakaopay.com/Ej9InXv7Vf6e02278" target="_blank" rel="noopener">카카오페이로 <span data-p="price">7,900원</span> 송금하기</a>
       <img class="center ebook-qr" src="ebook/kakaopay-qr.svg" width="200" height="200" alt="카카오페이 송금 QR 코드">
+      </div>
       <form id="order-form" class="stack">
         <p class="small"><b>② 주문 메일</b> 송금 후 입금자명과 PDF 받을 이메일을 적어 보내 주세요.</p>
         <label class="small" style="display:grid;gap:4px">입금자명 <input name="payer" type="text" required autocomplete="name" placeholder="카카오페이에 표시되는 보내는 사람 이름"></label>
@@ -358,13 +385,30 @@
     // 주문 폼: 서버 없이 메일 앱으로 입금자명·이메일을 보내요.
     const MAIL = 'wjswoals1228@naver.com';
     const orderForm = document.getElementById('order-form');
+    // pay: 카카오페이 송금 링크는 금액이 정해져 있어서 상품마다 따로 있어야 해요. 비어 있으면 '준비 중'으로 보이고 주문을 막아요.
+    // shortcut: QR 이미지는 7,900원용 하나뿐, 새 상품 링크를 넣을 때 QR도 상품별로 나눠요.
+    const PRODUCTS = {
+      note: { name: '한능검 82회 실전 선택지 노트 + 30일 합격 플랜 학습지', price: '7,900원', pay: 'https://qr.kakaopay.com/Ej9InXv7Vf6e02278' },
+      mock: { name: '한능검 82회 예상 50문항(시험지·OMR·해설)', price: '4,900원', pay: '' },
+      set: { name: '합본: 한능검 82회 실전 선택지 노트 + 예상 50문항(시험지·OMR·해설)', price: '9,900원', pay: '' },
+    };
+    const product = () => PRODUCTS[new FormData(orderForm).get('product')];
+    function renderProduct() {
+      const p = product();
+      document.querySelectorAll('[data-p]').forEach(el => { el.textContent = p[el.dataset.p]; });
+      document.getElementById('pay-soon').hidden = !!p.pay;
+      document.getElementById('pay-step').hidden = orderForm.hidden = !p.pay;
+      if (p.pay) document.querySelector('#pay-step a').href = p.pay;
+    }
+    document.querySelectorAll('[name="product"]').forEach(el => el.addEventListener('change', renderProduct));
+    renderProduct(); // 뒤로 가기로 돌아오면 브라우저가 고른 상품을 되살려서 처음에도 맞춰요
     const orderText = () => {
       const f = new FormData(orderForm);
-      return `입금자명: ${f.get('payer')}\n받을 이메일: ${f.get('email')}\n상품: 한능검 82회 실전 선택지 노트 + 30일 합격 플랜 학습지 (7,900원)`;
+      return `입금자명: ${f.get('payer')}\n받을 이메일: ${f.get('email')}\n상품: ${product().name} (${product().price})`;
     };
     orderForm.addEventListener('submit', ev => {
       ev.preventDefault();
-      location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('한능검 82회 전자책 주문') + '&body=' + encodeURIComponent(orderText());
+      location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(`한능검 82회 전자책 주문 (${product().price})`) + '&body=' + encodeURIComponent(orderText());
     });
     // 메일 앱이 없을 때: 복사해서 웹메일로 보내요. 자동 복사가 막히면 글자를 보여 주고 직접 복사하게 해요.
     orderForm.addEventListener('click', async ev => {
